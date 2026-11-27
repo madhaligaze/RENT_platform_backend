@@ -32,7 +32,7 @@ DATABASE_URL=postgres://… pnpm dev    # http://localhost:4000
 
 ## Railway
 
-Сервис из этого репозитория, сборка по `Dockerfile` (`railway.json`), проверка живости — `/health`.
+Сервис из этого репозитория, сборка по `Dockerfile`, проверка живости — `/health` (настройки хранятся в самом сервисе Railway, без `railway.json`).
 Переменные — `.env.example`. В том же проекте Railway — сервис Postgres.
 
 ## Миграции
