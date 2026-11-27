@@ -559,7 +559,7 @@ export async function adminRoutes(app: FastifyInstance) {
         z.object({
           email: z.string().trim().toLowerCase().email("Неверный email"),
           name: z.string().trim().min(1, "Укажите имя").max(80),
-          password: z.string().min(8, "Пароль - минимум 8 символов").max(200),
+          password: z.string().min(8, "Пароль должен быть не короче 8 символов").max(200),
           role: z.enum(["owner", "manager"]),
         }),
         req.body,
@@ -581,7 +581,7 @@ export async function adminRoutes(app: FastifyInstance) {
     });
 
     priv.post("/auth/password", async (req) => {
-      const p = parse(z.object({ current: z.string(), next: z.string().min(8, "Новый пароль - минимум 8 символов").max(200) }), req.body);
+      const p = parse(z.object({ current: z.string(), next: z.string().min(8, "Новый пароль должен быть не короче 8 символов").max(200) }), req.body);
       const db = await getDb();
       const [user] = await db.select().from(schema.users).where(eq(schema.users.id, req.user.id)).limit(1);
       if (!user || !(await checkPassword(user.passwordHash, p.current))) throw badRequest("Текущий пароль неверный");

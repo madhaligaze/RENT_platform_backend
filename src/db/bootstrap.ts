@@ -38,7 +38,7 @@ async function ensureOwner(db: DB) {
   let password = process.env.ADMIN_PASSWORD;
   if (!email || !password) {
     if (process.env.NODE_ENV === "production") {
-      log("ВНИМАНИЕ: нет пользователей и не заданы ADMIN_EMAIL / ADMIN_PASSWORD - вход в админку невозможен");
+      log("ВНИМАНИЕ: нет пользователей и не заданы ADMIN_EMAIL / ADMIN_PASSWORD: вход в личный кабинет невозможен");
       return;
     }
     email = "admin@local";
@@ -134,7 +134,7 @@ function planSvg(area: number, rooms: number, code: string): Buffer {
   <g fill="none" stroke="#161615" stroke-width="5">${parts.join("")}${doors}</g>
   <g stroke="#161615">${windows}</g>
   <g font-family="monospace" fill="#161615">
-    <text x="${pad}" y="${H - 70}" font-size="30">${code} · ${area} m²</text>
+    <text x="${pad}" y="${H - 70}" font-size="30">${code}   ${area} m²</text>
     <text x="${W - pad}" y="${H - 70}" font-size="30" text-anchor="end">PLAN 1:200</text>
     <line x1="${pad}" y1="${pad + h + 40}" x2="${pad + w}" y2="${pad + h + 40}" stroke="#161615" stroke-width="2"/>
     <text x="${pad + w / 2}" y="${pad + h + 30}" font-size="26" text-anchor="middle">${Math.round(Math.sqrt(area * 1.6))} m</text>
@@ -226,7 +226,7 @@ async function seedDemo(db: DB) {
       })
       .returning({ id: schema.properties.id });
     for (const [j, suffix] of ["a", "b", "c"].entries()) {
-      const buf = await seedImage(`${p.photos}-${suffix}`, ty.color, `${p.code} · ${suffix}`);
+      const buf = await seedImage(`${p.photos}-${suffix}`, ty.color, `${p.code}   ${suffix}`);
       await addMedia(db, buf, { propertyId: row.id, sort: j });
     }
     if (p.type === "office" || p.type === "warehouse") {

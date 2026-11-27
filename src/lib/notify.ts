@@ -31,7 +31,7 @@ async function sendTelegram(n: LeadNotice, chatId: string) {
     "<b>Новая заявка с сайта</b>",
     ...lines(n).map(esc),
     n.property ? `<a href="${n.property.url}">Открыть объект</a>` : "",
-    `<a href="${n.adminUrl}">Заявки в админке</a>`,
+    `<a href="${n.adminUrl}">Заявки в личном кабинете</a>`,
   ]
     .filter(Boolean)
     .join("\n");

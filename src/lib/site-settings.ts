@@ -42,16 +42,16 @@ export const defaultSiteSettings: SiteSettings = {
       en: "No brokers, no fees, no stale listings",
     },
     manifestoText: {
-      ru: "Мы сами владеем и обслуживаем каждый объект. Статус на сайте меняется в тот же час, когда помещение занимают, - вы видите только то, что действительно свободно.",
-      kz: "Әр нысанды өзіміз иеленеміз және қызмет көрсетеміз. Үй-жай бос емес болған сағатта сайттағы мәртебе өзгереді - сіз тек шын мәнінде бос орындарды көресіз.",
-      en: "We own and operate every property ourselves. Status on the site changes within the hour a space is taken - you only see what is actually available.",
+      ru: "Мы сами владеем и обслуживаем каждый объект. Статус на сайте меняется в тот же час, когда помещение занимают, поэтому вы видите только то, что действительно свободно.",
+      kz: "Әр нысанды өзіміз иеленеміз және қызмет көрсетеміз. Үй-жай бос емес болған сағатта сайттағы мәртебе өзгереді, сондықтан сіз тек шын мәнінде бос орындарды көресіз.",
+      en: "We own and operate every property ourselves. Status on the site changes within the hour a space is taken, so you only see what is actually available.",
     },
     steps: [
       {
         title: { ru: "Выберите помещение", kz: "Үй-жайды таңдаңыз", en: "Pick a space" },
         text: {
-          ru: "Фильтр по типу, площади и району. Все параметры и фото - на странице объекта.",
-          kz: "Түрі, ауданы және аудан бойынша сүзгі. Барлық параметрлер мен фотолар - нысан бетінде.",
+          ru: "Фильтр по типу, площади и району. Все параметры и фото собраны на странице объекта.",
+          kz: "Түрі, ауданы және аудан бойынша сүзгі. Барлық параметрлер мен фотолар нысан бетінде.",
           en: "Filter by type, size and district. Every spec and photo is on the property page.",
         },
       },
@@ -74,17 +74,17 @@ export const defaultSiteSettings: SiteSettings = {
       {
         title: { ru: "Заезжайте", kz: "Кіріңіз", en: "Move in" },
         text: {
-          ru: "Договор напрямую с собственником. Ключи - в день подписания.",
-          kz: "Меншік иесімен тікелей шарт. Кілттер - қол қойылған күні.",
+          ru: "Договор напрямую с собственником. Ключи отдаём в день подписания.",
+          kz: "Меншік иесімен тікелей шарт. Кілттерді қол қойылған күні береміз.",
           en: "A direct contract with the owner. Keys on the day of signing.",
         },
       },
     ],
     ctaTitle: { ru: "Не нашли подходящее?", kz: "Қажетті таппадыңыз ба?", en: "Nothing quite right?" },
     ctaText: {
-      ru: "Опишите задачу - подберём вариант из объектов, которые ещё не опубликованы.",
-      kz: "Міндетті сипаттаңыз - әлі жарияланбаған нысандардан нұсқа таңдаймыз.",
-      en: "Tell us what you need - we will match you with spaces that are not published yet.",
+      ru: "Опишите задачу, и мы подберём вариант из объектов, которые ещё не опубликованы.",
+      kz: "Міндетті сипаттаңыз, біз әлі жарияланбаған нысандардан нұсқа таңдаймыз.",
+      en: "Tell us what you need and we will match you with spaces that are not published yet.",
     },
   },
   seo: {
@@ -103,9 +103,9 @@ export const defaultSiteSettings: SiteSettings = {
     telegramChatId: "",
     emails: "",
     whatsappTemplate: {
-      ru: "Здравствуйте! Интересует помещение {code} - {title}.",
-      kz: "Сәлеметсіз бе! {code} үй-жайы қызықтырады - {title}.",
-      en: "Hello! I'm interested in space {code} - {title}.",
+      ru: "Здравствуйте! Интересует помещение «{title}» ({code}).",
+      kz: "Сәлеметсіз бе! «{title}» ({code}) үй-жайы қызықтырады.",
+      en: "Hello! I'm interested in {title} ({code}).",
     },
   },
 };

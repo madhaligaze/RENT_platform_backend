@@ -38,11 +38,11 @@ export async function requireUser(req: FastifyRequest): Promise<AdminUser> {
     sub = payload.sub;
     v = payload.v;
   } catch {
-    throw new HttpError(401, "Сессия истекла - войдите снова");
+    throw new HttpError(401, "Сессия истекла, войдите снова");
   }
   const db = await getDb();
   const [user] = await db.select().from(schema.users).where(eq(schema.users.id, sub)).limit(1);
-  if (!user || user.sessionVersion !== v) throw new HttpError(401, "Сессия истекла - войдите снова");
+  if (!user || user.sessionVersion !== v) throw new HttpError(401, "Сессия истекла, войдите снова");
   return { id: user.id, name: user.name, email: user.email, role: user.role };
 }
 
