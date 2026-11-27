@@ -15,7 +15,7 @@ RUN pnpm install --frozen-lockfile --prod
 
 FROM node:22-slim AS run
 WORKDIR /app
-# :: — слушаем и IPv6: витрина и админка ходят по внутренней сети Railway
+# :: - слушаем и IPv6: витрина и админка ходят по внутренней сети Railway
 ENV NODE_ENV=production PORT=4000 HOST=::
 RUN groupadd -r app && useradd -r -g app app && mkdir -p /app/.data && chown app:app /app/.data
 COPY --from=prod-deps --chown=app:app /app/node_modules ./node_modules

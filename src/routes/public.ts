@@ -26,7 +26,7 @@ export async function loadSite(): Promise<PublicSite> {
     const m = rows.find((r) => r.id === id);
     return m ? toMediaView(m, base) : null;
   };
-  // Настройки уведомлений — внутренняя информация, витрине нужен только шаблон WhatsApp.
+  // Настройки уведомлений - внутренняя информация, витрине нужен только шаблон WhatsApp.
   return {
     ...site,
     notify: { telegramChatId: "", emails: "", whatsappTemplate: site.notify.whatsappTemplate },
@@ -217,7 +217,7 @@ export async function publicRoutes(app: FastifyInstance) {
       });
       reply.status(201).send({ ok: true });
 
-      // Уведомления — после ответа: форма не ждёт Telegram и почту.
+      // Уведомления - после ответа: форма не ждёт Telegram и почту.
       const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "site")).limit(1);
       const settings = mergeSettings(defaultSiteSettings, row?.value);
       notifyLead(

@@ -15,12 +15,12 @@ import { adminRoutes } from "./routes/admin";
 export async function buildApp() {
   const app = Fastify({
     logger: { level: env.isProd ? "info" : "warn" },
-    // За прокси Railway: реальный IP клиента — из X-Forwarded-For.
+    // За прокси Railway: реальный IP клиента - из X-Forwarded-For.
     trustProxy: true,
     bodyLimit: 4 * 1024 * 1024,
   });
 
-  // Браузер в API не ходит (витрина и админка вызывают его со своих серверов); CORS — только для своих доменов.
+  // Браузер в API не ходит (витрина и админка вызывают его со своих серверов); CORS - только для своих доменов.
   await app.register(cors, { origin: [env.siteUrl, env.adminUrl], credentials: false });
   await app.register(rateLimit, { global: false });
   await app.register(multipart, { limits: { fileSize: 25 * 1024 * 1024, files: 30 } });

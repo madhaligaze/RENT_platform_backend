@@ -30,7 +30,7 @@ export const users = pgTable("users", {
   name: text("name").notNull(),
   passwordHash: text("password_hash").notNull(),
   role: userRole("role").notNull().default("manager"),
-  /** Увеличивается при смене пароля — старые сессии становятся недействительны. */
+  /** Увеличивается при смене пароля - старые сессии становятся недействительны. */
   sessionVersion: integer("session_version").notNull().default(1),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -83,7 +83,7 @@ export const properties = pgTable(
     lng: doublePrecision("lng"),
 
     area: doublePrecision("area").notNull(),
-    /** Если помещение делится — минимальная площадь блока. */
+    /** Если помещение делится - минимальная площадь блока. */
     areaMin: doublePrecision("area_min"),
     floor: integer("floor"),
     floorsTotal: integer("floors_total"),
@@ -140,7 +140,7 @@ export const media = pgTable(
     variants: jsonb("variants").$type<number[]>().notNull(),
     /** Крошечное превью для размытой подложки, data:URL. */
     blur: text("blur").notNull(),
-    /** Средний цвет — подложка до загрузки. */
+    /** Средний цвет - подложка до загрузки. */
     tone: text("tone").notNull().default("#999999"),
     alt: jsonb("alt").$type<I18nText>(),
     sort: integer("sort").notNull().default(0),
@@ -164,7 +164,7 @@ export const leads = pgTable("leads", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-/** Настройки и тексты сайта: ключ → JSON. Схемы значений — в src/lib/settings.ts. */
+/** Настройки и тексты сайта: ключ → JSON. Схемы значений - в src/lib/settings.ts. */
 export const settings = pgTable("settings", {
   key: text("key").primaryKey(),
   value: jsonb("value").notNull(),

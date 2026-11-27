@@ -15,7 +15,7 @@ const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt
 
 function lines(n: LeadNotice): string[] {
   return [
-    n.property ? `Объект: ${n.property.code} — ${n.property.title}` : "Общая заявка (без объекта)",
+    n.property ? `Объект: ${n.property.code} - ${n.property.title}` : "Общая заявка (без объекта)",
     `Имя: ${n.name}`,
     `Телефон: ${n.phone}`,
     n.company ? `Компания: ${n.company}` : "",
@@ -56,7 +56,7 @@ async function sendEmail(n: LeadNotice, to: string) {
   await transport.sendMail({
     from: process.env.MAIL_FROM ?? process.env.SMTP_USER,
     to,
-    subject: n.property ? `Заявка: ${n.property.code} — ${n.name}` : `Заявка с сайта — ${n.name}`,
+    subject: n.property ? `Заявка: ${n.property.code} - ${n.name}` : `Заявка с сайта - ${n.name}`,
     text: [...lines(n), "", n.property?.url ?? "", n.adminUrl].join("\n"),
   });
 }

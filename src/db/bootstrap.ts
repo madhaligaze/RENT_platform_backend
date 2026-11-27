@@ -12,7 +12,7 @@ import { defaultSiteSettings } from "../lib/site-settings";
 
 const log = (...a: unknown[]) => console.log("[bootstrap]", ...a);
 
-/** База может подниматься дольше приложения (Railway, локальный PGlite-сервер) — ждём до 60 с. */
+/** База может подниматься дольше приложения (Railway, локальный PGlite-сервер) - ждём до 60 с. */
 async function waitForDb(db: DB) {
   for (let i = 0; ; i++) {
     try {
@@ -38,7 +38,7 @@ async function ensureOwner(db: DB) {
   let password = process.env.ADMIN_PASSWORD;
   if (!email || !password) {
     if (process.env.NODE_ENV === "production") {
-      log("ВНИМАНИЕ: нет пользователей и не заданы ADMIN_EMAIL / ADMIN_PASSWORD — вход в админку невозможен");
+      log("ВНИМАНИЕ: нет пользователей и не заданы ADMIN_EMAIL / ADMIN_PASSWORD - вход в админку невозможен");
       return;
     }
     email = "admin@local";
@@ -53,7 +53,7 @@ async function ensureOwner(db: DB) {
   log(`создан владелец ${email}${process.env.ADMIN_PASSWORD ? "" : " / пароль admin12345 (только для разработки)"}`);
 }
 
-/** Фото для наполнения: сначала ваши генерации в seed/images, затем временные в seed/stock, иначе — заглушка. */
+/** Фото для наполнения: сначала ваши генерации в seed/images, затем временные в seed/stock, иначе - заглушка. */
 async function seedImage(name: string, color: string, label: string): Promise<Buffer> {
   for (const dir of ["images", "stock"]) {
     for (const ext of ["jpg", "jpeg", "png", "webp"]) {
@@ -255,7 +255,7 @@ async function seedDemo(db: DB) {
 let started: Promise<void> | null = null;
 
 /**
- * Миграции, владелец и демо-наполнение. Выполняется при старте бэкенда — единственного сервиса с доступом к БД.
+ * Миграции, владелец и демо-наполнение. Выполняется при старте бэкенда - единственного сервиса с доступом к БД.
  */
 export function bootstrap(): Promise<void> {
   started ??= (async () => {

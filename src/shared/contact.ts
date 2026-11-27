@@ -1,4 +1,4 @@
-// АВТОКОПИЯ из /shared основного репозитория — правьте там и запустите `pnpm sync:shared`.
+// АВТОКОПИЯ из /shared основного репозитория - правьте там и запустите `pnpm sync:shared`.
 import { phoneDigits } from "./format";
 
 export function telHref(phone: string): string {

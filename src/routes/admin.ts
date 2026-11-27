@@ -123,7 +123,7 @@ declare module "fastify" {
 export async function adminRoutes(app: FastifyInstance) {
   app.decorateRequest("user", null as unknown as AdminUser);
 
-  /* вход — без токена, с ограничением частоты */
+  /* вход - без токена, с ограничением частоты */
   app.post("/auth/login", { config: { rateLimit: { max: 10, timeWindow: "5 minutes" } } }, async (req) => {
     const { email, password } = parse(z.object({ email: z.string().trim().toLowerCase(), password: z.string() }), req.body);
     const db = await getDb();
@@ -139,7 +139,7 @@ export async function adminRoutes(app: FastifyInstance) {
     };
   });
 
-  /* всё остальное — только с токеном */
+  /* всё остальное - только с токеном */
   app.register(async (priv) => {
     priv.addHook("onRequest", async (req: FastifyRequest) => {
       req.user = await requireUser(req);
@@ -559,7 +559,7 @@ export async function adminRoutes(app: FastifyInstance) {
         z.object({
           email: z.string().trim().toLowerCase().email("Неверный email"),
           name: z.string().trim().min(1, "Укажите имя").max(80),
-          password: z.string().min(8, "Пароль — минимум 8 символов").max(200),
+          password: z.string().min(8, "Пароль - минимум 8 символов").max(200),
           role: z.enum(["owner", "manager"]),
         }),
         req.body,
@@ -581,7 +581,7 @@ export async function adminRoutes(app: FastifyInstance) {
     });
 
     priv.post("/auth/password", async (req) => {
-      const p = parse(z.object({ current: z.string(), next: z.string().min(8, "Новый пароль — минимум 8 символов").max(200) }), req.body);
+      const p = parse(z.object({ current: z.string(), next: z.string().min(8, "Новый пароль - минимум 8 символов").max(200) }), req.body);
       const db = await getDb();
       const [user] = await db.select().from(schema.users).where(eq(schema.users.id, req.user.id)).limit(1);
       if (!user || !(await checkPassword(user.passwordHash, p.current))) throw badRequest("Текущий пароль неверный");
@@ -590,7 +590,7 @@ export async function adminRoutes(app: FastifyInstance) {
         .set({ passwordHash: await hashPassword(p.next), sessionVersion: user.sessionVersion + 1 })
         .where(eq(schema.users.id, user.id))
         .returning();
-      // Остальные устройства разлогинятся; этому — новый токен.
+      // Остальные устройства разлогинятся; этому - новый токен.
       return { token: await issueToken(updated), maxAge: TOKEN_TTL_SECONDS };
     });
   });

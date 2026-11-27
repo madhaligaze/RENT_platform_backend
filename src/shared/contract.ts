@@ -1,7 +1,7 @@
-// АВТОКОПИЯ из /shared основного репозитория — правьте там и запустите `pnpm sync:shared`.
+// АВТОКОПИЯ из /shared основного репозитория - правьте там и запустите `pnpm sync:shared`.
 /**
  * Договор API между бэкендом, витриной и админкой.
- * Источник истины — /shared в основном репозитории; копии в src/shared, admin/src/shared,
+ * Источник истины - /shared в основном репозитории; копии в src/shared, admin/src/shared,
  * backend/src/shared создаёт `pnpm sync:shared`. Правьте только здесь.
  */
 
@@ -123,7 +123,7 @@ export type SiteSettings = {
   };
   seo: { title: I18nText; description: I18nText };
   notify: {
-    /** Куда бот шлёт заявки: id чата или группы. Токен бота — в переменных окружения бэкенда. */
+    /** Куда бот шлёт заявки: id чата или группы. Токен бота - в переменных окружения бэкенда. */
     telegramChatId: string;
     /** Адреса через запятую. */
     emails: string;
@@ -152,7 +152,7 @@ export type LeadInput = {
 
 export type AdminUser = { id: string; name: string; email: string; role: UserRole };
 
-/** Строка объекта целиком (даты — ISO-строки). */
+/** Строка объекта целиком (даты - ISO-строки). */
 export type AdminProperty = {
   id: string;
   slug: string;
@@ -188,7 +188,7 @@ export type AdminProperty = {
   updatedAt: string;
 };
 
-/** GET /admin/properties — строка списка. */
+/** GET /admin/properties - строка списка. */
 export type AdminPropertyRow = {
   id: string;
   code: string;

@@ -1,4 +1,4 @@
-# ORYN — бэкенд
+# ORYN - бэкенд
 
 API, который связывает витрину и админку. Единственный сервис с доступом к Postgres, Cloudflare R2, Telegram и почте.
 
@@ -23,18 +23,18 @@ DATABASE_URL=postgres://… pnpm dev    # http://localhost:4000
 |---|---|---|
 | GET | `/health` | Railway (проверка живости) |
 | GET | `/public/site`, `/public/taxonomy`, `/public/catalog`, `/public/properties/:slug` | витрина (заголовок `x-api-key`) |
-| POST | `/public/leads` | витрина — заявки (5 в 10 минут с одного IP) |
-| POST | `/admin/auth/login` | админка — вход, выдаёт токен |
-| * | `/admin/*` | админка — `Authorization: Bearer <токен>` |
+| POST | `/public/leads` | витрина - заявки (5 в 10 минут с одного IP) |
+| POST | `/admin/auth/login` | админка - вход, выдаёт токен |
+| * | `/admin/*` | админка - `Authorization: Bearer <токен>` |
 
-Типы запросов и ответов — `src/shared/contract.ts` (автокопия из основного репозитория).
+Типы запросов и ответов - `src/shared/contract.ts` (автокопия из основного репозитория).
 После каждого изменения из админки бэкенд вызывает `POST {SITE_INTERNAL_URL}/api/revalidate`, и витрина сразу показывает новые данные.
 
 ## Railway
 
-Сервис из этого репозитория, сборка по `Dockerfile`, проверка живости — `/health` (настройки хранятся в самом сервисе Railway, без `railway.json`).
-Переменные — `.env.example`. В том же проекте Railway — сервис Postgres.
+Сервис из этого репозитория, сборка по `Dockerfile`, проверка живости - `/health` (настройки хранятся в самом сервисе Railway, без `railway.json`).
+Переменные - `.env.example`. В том же проекте Railway - сервис Postgres.
 
 ## Миграции
 
-Схема — `src/db/schema.ts`. После изменения: `pnpm db:generate` → новый файл в `drizzle/` → применится при следующем запуске.
+Схема - `src/db/schema.ts`. После изменения: `pnpm db:generate` → новый файл в `drizzle/` → применится при следующем запуске.

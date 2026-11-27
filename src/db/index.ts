@@ -18,7 +18,7 @@ export async function getDb(): Promise<DB> {
   if (!url) throw new Error("DATABASE_URL не задан. Локально запускайте через `pnpm dev` из корня репозитория.");
   const local = /localhost|127\.0\.0\.1/.test(url);
   const client = postgres(url, {
-    // PGlite-сервер мультиплексирует соединения в одно — локально хватит одного на процесс
+    // PGlite-сервер мультиплексирует соединения в одно - локально хватит одного на процесс
     max: local ? 1 : 10,
     prepare: false,
     // PGlite-сервер в разработке не умеет SSL
