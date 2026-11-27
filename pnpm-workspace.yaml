@@ -1,0 +1,4 @@
+# Самостоятельный проект (свой репозиторий RENT_platform_backend и свой lockfile).
+allowBuilds:
+  esbuild: true
+  sharp: false
