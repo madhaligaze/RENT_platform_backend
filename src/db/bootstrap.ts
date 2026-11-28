@@ -41,8 +41,9 @@ async function ensureOwner(db: DB) {
       log("ВНИМАНИЕ: нет пользователей и не заданы ADMIN_EMAIL / ADMIN_PASSWORD: вход в личный кабинет невозможен");
       return;
     }
-    email = "admin@local";
-    password = "admin12345";
+    // вход для разработки и демонстрации; на проде владельца задают ADMIN_EMAIL / ADMIN_PASSWORD
+    email = "admin";
+    password = "admin";
   }
   await db.insert(schema.users).values({
     email: email.toLowerCase(),
@@ -50,7 +51,7 @@ async function ensureOwner(db: DB) {
     role: "owner",
     passwordHash: await hash(password),
   });
-  log(`создан владелец ${email}${process.env.ADMIN_PASSWORD ? "" : " / пароль admin12345 (только для разработки)"}`);
+  log(`создан владелец ${email}${process.env.ADMIN_PASSWORD ? "" : " / пароль admin (только для разработки)"}`);
 }
 
 /** Фото для наполнения: сначала ваши генерации в seed/images, затем временные в seed/stock, иначе - заглушка. */

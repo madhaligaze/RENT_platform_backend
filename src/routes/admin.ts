@@ -130,7 +130,7 @@ export async function adminRoutes(app: FastifyInstance) {
     const [user] = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
     if (!user || !(await checkPassword(user.passwordHash, password))) {
       await new Promise((r) => setTimeout(r, 600));
-      throw new HttpError(401, "Неверный email или пароль");
+      throw new HttpError(401, "Неверный логин или пароль");
     }
     return {
       token: await issueToken(user),
