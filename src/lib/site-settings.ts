@@ -23,14 +23,14 @@ export const defaultSiteSettings: SiteSettings = {
   hero: {
     kicker: { ru: "Аренда напрямую от собственника", kz: "Меншік иесінен тікелей жалға", en: "Leased directly by the owner" },
     title: {
-      ru: "Пространство\nдля вашего\nбизнеса",
-      kz: "Бизнесіңізге\nарналған\nкеңістік",
-      en: "Space\nfor your\nbusiness",
+      ru: "Офисы, склады и торговые помещения в Алматы",
+      kz: "Алматыдағы кеңселер, қоймалар және сауда үй-жайлары",
+      en: "Offices, warehouses and retail space in Almaty",
     },
     subtitle: {
-      ru: "Офисы, склады и торговые помещения в Алматы. Актуальная доступность, честные цены, показ в день обращения.",
-      kz: "Алматыдағы кеңселер, қоймалар және сауда үй-жайлары. Нақты бос орындар, ашық бағалар, өтініш күні көрсетеміз.",
-      en: "Offices, warehouses and retail space in Almaty. Live availability, transparent pricing, viewings the same day.",
+      ru: "Цены без комиссии, статус обновляется в тот же час, когда помещение занимают. Показываем объект в день обращения.",
+      kz: "Бағалар комиссиясыз, үй-жай жалға берілген сағатта мәртебесі жаңарады. Нысанды өтініш күні көрсетеміз.",
+      en: "No commission. Availability updates within the hour a space is taken. Viewings the same day.",
     },
     desktopMediaId: null,
     mobileMediaId: null,
